@@ -1,0 +1,31 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"/><title>Product form 2</title></head>
+<body>
+<form action="/product2/save" method="post">
+    <input name="name" placeholder="Name"/>
+    <input name="price" placeholder="Price"/>
+    <button type="submit">Save</button>
+</form>
+
+<!-- Hiển thị p1 (mặc định từ GET) -->
+<ul>
+    <li th:text="${p1 != null ? p1.name : ''}">?1name</li>
+    <li th:text="${p1 != null ? p1.price : ''}">?1price</li>
+</ul>
+
+<!-- Hiển thị p2 (được submit từ form) -->
+<ul>
+    <li th:text="${p2 != null ? p2.name : ''}">?2name</li>
+    <li th:text="${p2 != null ? p2.price : ''}">?2price</li>
+</ul>
+
+<!-- Hiển thị danh sách items -->
+<ul>
+    <th:block th:each="item : ${items}">
+        <li th:text="${item.name}">item.name</li>
+        <li th:text="${item.price}">item.price</li>
+    </th:block>
+</ul>
+</body>
+</html>
